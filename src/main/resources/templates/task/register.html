@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>ユーザー登録</title>
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; padding-top: 80px; }
+        .error { color: red; margin: 10px 0; }
+        .success { color: green; margin: 10px 0; }
+        input { margin: 8px; padding: 10px; width: 280px; font-size: 16px; }
+        button { padding: 12px 40px; background-color: #28a745; color: white; border: none; border-radius: 5px; font-size: 16px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h1>ユーザー登録</h1>
+    
+    <div th:if="${error}" class="error" th:text="${error}"></div>
+    <div th:if="${success}" class="success" th:text="${success}"></div>
+    
+    <form th:action="@{/register}" method="post">
+        <div>
+            <input type="text" name="username" placeholder="ユーザー名" required />
+        </div>
+        <div>
+            <input type="password" name="password" placeholder="パスワード" required />
+        </div>
+        <button type="submit">登録する</button>
+    </form>
+    
+    <p><a href="/login">ログイン画面へ</a></p>
+    <p><a href="/">TOPに戻る</a></p>
+</body>
+</html>

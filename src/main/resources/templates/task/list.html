@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>タスク一覧</title>
+    <style>
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        th, td { 
+            border: 1px solid #ccc; 
+            padding: 10px; 
+            text-align: left; 
+            vertical-align: middle; 
+        }
+        .btn { 
+            padding: 6px 12px; 
+            text-decoration: none; 
+            border-radius: 4px; 
+            margin-right: 5px;
+            display: inline-block;
+        }
+        .new-btn { background-color: #28a745; color: white; }
+        .edit-btn { background-color: #007bff; color: white; }
+        .delete-btn { 
+            background-color: #dc3545; 
+            color: white; 
+            border: none; 
+            cursor: pointer;
+        }
+        .pagination a {
+            padding: 8px 12px;
+            margin: 0 3px;
+            border: 1px solid #ccc;
+            text-decoration: none;
+            border-radius: 4px;
+        }
+        .pagination a.active {
+            background-color: #007bff;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <h1>タスク一覧</h1>
+    
+    <a href="/tasks/new" class="btn new-btn">新規タスク作成</a>
+    <a href="/logout" class="btn" style="background-color:#6c757d; color:white;">ログアウト</a>
+    
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>タイトル</th>
+                <th>説明</th>
+                <th>開始日時</th>
+                <th>終了日時</th>
+                <th>状態</th>
+                <th>操作</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:if="${tasks.isEmpty()}">
+                <td colspan="7">タスクがありません</td>
+            </tr>
+            <tr th:each="task : ${tasks}">
+                <td th:text="${task.id}"></td>
+                <td th:text="${task.title}"></td>
+                <td th:text="${task.content}"></td>
+                <td th:text="${task.startDate}"></td>
+                <td th:text="${task.endDate}"></td>
+                <td>TODO</td>
+                <td>
+                    <a href="/tasks/edit/{id}" th:href="@{/tasks/edit/{id}(id=${task.id})}" class="btn edit-btn">編集</a>
+                    <form th:action="@{/tasks/delete/{id}(id=${task.id})}" method="post" style="display:inline-block !important;">
+                        <button type="submit" class="delete-btn" onclick="return confirm('本当に削除しますか？');">削除</button>
+                    </form>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="pagination" th:if="${totalPages > 1}">
+        <a th:href="@{/tasks(page=1)}" th:if="${currentPage > 1}">&laquo; 先頭</a>
+        
+        <a th:href="@{/tasks(page=${i})}" 
+           th:each="i : ${#numbers.sequence(1, totalPages)}"
+           th:class="${i == currentPage} ? 'active' : ''"
+           th:text="${i}"></a>
+        
+        <a th:href="@{/tasks(page=${totalPages})}" th:if="${currentPage < totalPages}">最後 &raquo;</a>
+    </div>
+</body>
+</html>

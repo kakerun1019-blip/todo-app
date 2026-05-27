@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>TODOアプリ TOP</title>
+    <style>
+        body { 
+            font-family: Arial, sans-serif; 
+            text-align: center; 
+            padding-top: 100px; 
+        }
+        h1 { color: #333; }
+        .btn { 
+            display: inline-block; 
+            margin: 15px; 
+            padding: 12px 30px; 
+            font-size: 16px; 
+            text-decoration: none; 
+            border-radius: 5px;
+            color: white;
+        }
+        .register { background-color: #28a745; }
+        .login { background-color: #007bff; }
+    </style>
+</head>
+<body>
+    <h1>TODOアプリ TOP</h1>
+    <a href="/register" class="btn register">ユーザー登録</a>
+    <a href="/login" class="btn login">ログイン</a>
+</body>
+</html>
