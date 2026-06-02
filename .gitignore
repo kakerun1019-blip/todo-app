@@ -1,0 +1,24 @@
+# Build
+build/
+.gradle/
+bin/
+
+# IDE
+.classpath
+.project
+.settings/
+.idea/
+*.iml
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Environment
+*.local.properties
+.env
+application-local.properties
+
+# Logs
+*.log
