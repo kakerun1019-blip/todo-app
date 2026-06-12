@@ -1,87 +1,64 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" 
-    "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 
 <mapper namespace="sample.common.dao.mapper.TaskMapper">
 
-    <select id="findByUsername" resultType="Task">
+    <select id="findAll" resultType="com.example.todo.entity.Task">
         SELECT 
-            id,
-            title,
-            content,
-            name,
-            username,
-            start_date as startDate,
-            end_date as endDate,
-            created_at as createdAt,
-            updated_at as updatedAt
-        FROM todo
-        WHERE username = #{username}
+            id, 
+            title, 
+            content, 
+            username, 
+            start_date as startDate, 
+            end_date as endDate, 
+            created_at as createdAt, 
+            updated_at as updatedAt 
+        FROM todo 
         ORDER BY id DESC
         LIMIT #{limit} OFFSET #{offset}
     </select>
 
-    <select id="countByUsername" resultType="int">
-        SELECT COUNT(*) 
+    <select id="findByIdAndUsername" resultType="com.example.todo.entity.Task">
+        SELECT 
+            id, 
+            title, 
+            content, 
+            username, 
+            start_date as startDate, 
+            end_date as endDate, 
+            created_at as createdAt, 
+            updated_at as updatedAt 
         FROM todo 
-        WHERE username = #{username}
+        WHERE id = #{id} 
+          AND username = #{username}
     </select>
 
-    <select id="findAll" resultType="Task">
-        SELECT 
-            id,
-            title,
-            content,
-            name,
-            username,
-            start_date as startDate,
-            end_date as endDate,
-            created_at as createdAt,
-            updated_at as updatedAt
-        FROM todo
-        ORDER BY id DESC
-    </select>
-
-    <select id="findById" resultType="Task">
-        SELECT 
-            id,
-            title,
-            content,
-            name,
-            username,
-            start_date as startDate,
-            end_date as endDate,
-            created_at as createdAt,
-            updated_at as updatedAt
-        FROM todo
-        WHERE id = #{id}
-    </select>
-
-    <insert id="insert" parameterType="Task">
-        INSERT INTO todo (title, content, name, username, start_date, end_date)
-        VALUES (
-            #{title}, 
-            #{content}, 
-            #{name}, 
-            #{username},
-            NULLIF(#{startDate}, '')::timestamp,
-            NULLIF(#{endDate}, '')::timestamp
-        )
+    <insert id="insert" parameterType="com.example.todo.entity.Task" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO todo (title, content, username, start_date, end_date)
+        VALUES (#{title}, #{content}, #{username}, #{startDate}, #{endDate})
     </insert>
 
-    <update id="update" parameterType="Task">
+    <update id="update" parameterType="com.example.todo.entity.Task">
         UPDATE todo 
-        SET title = #{title},
-            content = #{content},
-            name = #{name},
-            start_date = NULLIF(#{startDate}, '')::timestamp,
-            end_date = NULLIF(#{endDate}, '')::timestamp,
-            updated_at = CURRENT_TIMESTAMP
-        WHERE id = #{id}
+        SET title = #{title}, 
+            content = #{content}, 
+            username = #{username}, 
+            start_date = #{startDate}, 
+            end_date = #{endDate}, 
+            updated_at = CURRENT_TIMESTAMP 
+        WHERE id = #{id} 
+          AND username = #{username}
     </update>
 
-    <delete id="delete">
-        DELETE FROM todo WHERE id = #{id}
+    <delete id="deleteByIdAndUsername">
+        DELETE FROM todo 
+        WHERE id = #{id} 
+          AND username = #{username}
     </delete>
+
+    <select id="count" resultType="long">
+        SELECT COUNT(*) FROM todo
+    </select>
 
 </mapper>

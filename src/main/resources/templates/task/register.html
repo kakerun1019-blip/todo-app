@@ -2,32 +2,42 @@
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>ユーザー登録</title>
+    <title>新規登録</title>
     <style>
-        body { font-family: Arial, sans-serif; text-align: center; padding-top: 80px; }
-        .error { color: red; margin: 10px 0; }
-        .success { color: green; margin: 10px 0; }
-        input { margin: 8px; padding: 10px; width: 280px; font-size: 16px; }
-        button { padding: 12px 40px; background-color: #28a745; color: white; border: none; border-radius: 5px; font-size: 16px; cursor: pointer; }
+        body { font-family: Arial, sans-serif; margin: 40px; background: #f5f5f5; }
+        .container { max-width: 400px; margin: 0 auto; background: white; padding: 30px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        h2 { text-align: center; }
+        input { width: 100%; padding: 10px; margin: 8px 0; box-sizing: border-box; }
+        button { width: 100%; padding: 12px; background: #2196F3; color: white; border: none; cursor: pointer; }
+        button:hover { background: #0b7dda; }
+        .error { color: red; text-align: center; }
+        .success { color: green; text-align: center; }
+        a { display: block; text-align: center; margin-top: 10px; }
     </style>
 </head>
 <body>
-    <h1>ユーザー登録</h1>
-    
-    <div th:if="${error}" class="error" th:text="${error}"></div>
-    <div th:if="${success}" class="success" th:text="${success}"></div>
-    
-    <form th:action="@{/register}" method="post">
-        <div>
-            <input type="text" name="username" placeholder="ユーザー名" required />
+    <div class="container">
+        <h2>新規登録</h2>
+
+        <div th:if="${error}" class="error">
+            <p th:text="${error}"></p>
         </div>
-        <div>
-            <input type="password" name="password" placeholder="パスワード" required />
+        <div th:if="${success}" class="success">
+            <p th:text="${success}"></p>
         </div>
-        <button type="submit">登録する</button>
-    </form>
-    
-    <p><a href="/login">ログイン画面へ</a></p>
-    <p><a href="/">TOPに戻る</a></p>
+
+        <form th:action="@{/register}" method="post">
+            <label>ユーザー名</label>
+            <input type="text" name="username" autocomplete="off" required />
+
+            <label>パスワード</label>
+            <input type="password" name="password" autocomplete="off" required />
+
+            <button type="submit">登録する</button>
+        </form>
+
+        <a th:href="@{/login}">ログイン画面に戻る</a>
+        <a th:href="@{/}">← ホーム画面に戻る</a>
+    </div>
 </body>
 </html>

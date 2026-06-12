@@ -1,11 +1,11 @@
-package sample.thymeleafweb;
+package com.example.todo.controller;
 
+import com.example.todo.service.LoginService;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
-import sample.service.LoginService;
 
 @Controller
 public class RegisterController {
@@ -22,10 +22,10 @@ public class RegisterController {
     }
 
     @PostMapping("/register")
-    public String register(@RequestParam String username, 
-                          @RequestParam String password, 
-                          Model model) {
-        
+    public String register(@RequestParam String username,
+                           @RequestParam String password,
+                           Model model) {
+
         if (loginService.existsByUsername(username)) {
             model.addAttribute("error", "このユーザー名は既に使用されています");
             return "task/register";

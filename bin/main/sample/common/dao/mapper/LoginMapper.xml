@@ -1,21 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" 
-    "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 
 <mapper namespace="sample.common.dao.mapper.LoginMapper">
 
-    <select id="findByUsername" resultType="User">
+    <select id="findByUsername" resultType="com.example.todo.entity.User">
         SELECT 
-            id,
-            username,
-            password,
-            created_at as createdAt,
-            updated_at as updatedAt
+            id, 
+            username, 
+            password, 
+            created_at as createdAt, 
+            updated_at as updatedAt 
         FROM login 
         WHERE username = #{username}
     </select>
 
-    <insert id="insert" parameterType="User">
+    <insert id="insert" parameterType="com.example.todo.entity.User" useGeneratedKeys="true" keyProperty="id">
         INSERT INTO login (username, password)
         VALUES (#{username}, #{password})
     </insert>

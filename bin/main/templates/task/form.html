@@ -2,43 +2,38 @@
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title th:text="${task.id == null} ? 'タスク新規作成' : 'タスク編集'">タスク</title>
+    <title>タスク編集</title>
     <style>
-        body { font-family: Arial, sans-serif; max-width: 600px; margin: 40px auto; padding: 20px; }
-        input, textarea, button { margin: 10px 0; padding: 10px; width: 100%; box-sizing: border-box; }
-        button { background-color: #28a745; color: white; border: none; cursor: pointer; font-size: 16px; }
-        .cancel { background-color: #6c757d; }
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        .container { max-width: 600px; margin: 0 auto; }
+        label { display: block; margin: 15px 0 5px; }
+        input, textarea { width: 100%; padding: 8px; box-sizing: border-box; }
+        button { padding: 10px 20px; margin-right: 10px; }
     </style>
 </head>
 <body>
-    <h1 th:text="${task.id == null} ? 'タスク新規作成' : 'タスク編集'">タスク</h1>
-    
-    <form th:action="${task.id == null} ? @{/tasks} : @{/tasks/update/{id}(id=${task.id})}" method="post">
-        <input type="hidden" name="id" th:value="${task.id}" />
-        
-        <div>
-            <label>タイトル</label><br>
-            <input type="text" name="title" th:value="${task.title}" required />
-        </div>
-        <div>
-            <label>内容</label><br>
-            <textarea name="content" th:text="${task.content}" rows="5"></textarea>
-        </div>
-        <div>
-            <label>登録者名</label><br>
-            <input type="text" name="name" th:value="${task.name}" />
-        </div>
-        <div>
-            <label>開始日時</label><br>
-            <input type="datetime-local" name="startDate" th:value="${task.startDate}" />
-        </div>
-        <div>
-            <label>終了日時</label><br>
-            <input type="datetime-local" name="endDate" th:value="${task.endDate}" />
-        </div>
-        
-        <button type="submit">保存する</button>
-        <a href="/tasks" style="padding:10px 20px; background-color:#6c757d; color:white; text-decoration:none; border-radius:4px;">キャンセル</a>
-    </form>
+    <div class="container">
+        <h2 th:text="${task.id == null} ? 'タスク新規作成' : 'タスク編集'">タスク編集</h2>
+
+        <form th:action="@{/tasks}" method="post" th:object="${task}">
+            <input type="hidden" th:field="*{id}" />
+
+            <label>タイトル</label>
+            <input type="text" th:field="*{title}" required />
+
+            <label>説明</label>
+            <textarea th:field="*{content}" rows="5"></textarea>
+
+            <label>開始日時</label>
+            <input type="datetime-local" th:field="*{startDate}" />
+
+            <label>終了日時</label>
+            <input type="datetime-local" th:field="*{endDate}" />
+
+            <br><br>
+            <button type="submit">保存</button>
+            <a th:href="@{/tasks}">キャンセル</a>
+        </form>
+    </div>
 </body>
 </html>

@@ -4,89 +4,67 @@
     <meta charset="UTF-8">
     <title>タスク一覧</title>
     <style>
+        body { font-family: Arial, sans-serif; margin: 40px; background: #f5f5f5; }
+        .container { max-width: 1000px; margin: 0 auto; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        h2 { text-align: center; }
         table { width: 100%; border-collapse: collapse; margin: 20px 0; }
-        th, td { 
-            border: 1px solid #ccc; 
-            padding: 10px; 
-            text-align: left; 
-            vertical-align: middle; 
-        }
-        .btn { 
-            padding: 6px 12px; 
-            text-decoration: none; 
-            border-radius: 4px; 
-            margin-right: 5px;
-            display: inline-block;
-        }
-        .new-btn { background-color: #28a745; color: white; }
-        .edit-btn { background-color: #007bff; color: white; }
-        .delete-btn { 
-            background-color: #dc3545; 
-            color: white; 
-            border: none; 
-            cursor: pointer;
-        }
-        .pagination a {
-            padding: 8px 12px;
-            margin: 0 3px;
-            border: 1px solid #ccc;
-            text-decoration: none;
-            border-radius: 4px;
-        }
-        .pagination a.active {
-            background-color: #007bff;
-            color: white;
-        }
+        th, td { border: 1px solid #ddd; padding: 12px; text-align: left; }
+        th { background-color: #f2f2f2; }
+        .btn { padding: 6px 12px; text-decoration: none; border-radius: 4px; margin-right: 5px; }
+        .btn-edit { background: #2196F3; color: white; }
+        .btn-delete { background: #f44336; color: white; }
+        .pagination { margin: 20px 0; text-align: center; }
+        .pagination a { margin: 0 5px; padding: 8px 12px; text-decoration: none; border: 1px solid #ccc; border-radius: 4px; }
+        .pagination a.active { background: #4CAF50; color: white; }
+        a { color: #0066cc; }
     </style>
 </head>
 <body>
-    <h1>タスク一覧</h1>
-    
-    <a href="/tasks/new" class="btn new-btn">新規タスク作成</a>
-    <a href="/logout" class="btn" style="background-color:#6c757d; color:white;">ログアウト</a>
-    
-    <table>
-        <thead>
-            <tr>
-                <th>ID</th>
-                <th>タイトル</th>
-                <th>説明</th>
-                <th>開始日時</th>
-                <th>終了日時</th>
-                <th>状態</th>
-                <th>操作</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr th:if="${tasks.isEmpty()}">
-                <td colspan="7">タスクがありません</td>
-            </tr>
-            <tr th:each="task : ${tasks}">
-                <td th:text="${task.id}"></td>
-                <td th:text="${task.title}"></td>
-                <td th:text="${task.content}"></td>
-                <td th:text="${task.startDate}"></td>
-                <td th:text="${task.endDate}"></td>
-                <td>TODO</td>
-                <td>
-                    <a href="/tasks/edit/{id}" th:href="@{/tasks/edit/{id}(id=${task.id})}" class="btn edit-btn">編集</a>
-                    <form th:action="@{/tasks/delete/{id}(id=${task.id})}" method="post" style="display:inline-block !important;">
-                        <button type="submit" class="delete-btn" onclick="return confirm('本当に削除しますか？');">削除</button>
-                    </form>
-                </td>
-            </tr>
-        </tbody>
-    </table>
+    <div class="container">
+        <h2>タスク一覧</h2>
+        <p style="text-align: right;">
+            <a th:href="@{/tasks/new}">新規タスク作成</a> | 
+            <a th:href="@{/logout}">ログアウト</a>
+        </p>
 
-    <div class="pagination" th:if="${totalPages > 1}">
-        <a th:href="@{/tasks(page=1)}" th:if="${currentPage > 1}">&laquo; 先頭</a>
-        
-        <a th:href="@{/tasks(page=${i})}" 
-           th:each="i : ${#numbers.sequence(1, totalPages)}"
-           th:class="${i == currentPage} ? 'active' : ''"
-           th:text="${i}"></a>
-        
-        <a th:href="@{/tasks(page=${totalPages})}" th:if="${currentPage < totalPages}">最後 &raquo;</a>
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>タイトル</th>
+                    <th>内容</th>
+                    <th>開始日</th>
+                    <th>終了日</th>
+                    <th>操作</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="task : ${tasks}">
+                    <td th:text="${task.id}"></td>
+                    <td th:text="${task.title}"></td>
+                    <td th:text="${task.content}"></td>
+                    <td th:text="${task.startDate}"></td>
+                    <td th:text="${task.endDate}"></td>
+                    <td>
+                        <a th:href="@{/tasks/edit/{id}(id=${task.id})}" class="btn btn-edit">編集</a>
+                        <form th:action="@{/tasks/delete/{id}(id=${task.id})}" method="post" style="display:inline;">
+                            <button type="submit" class="btn btn-delete" 
+                                    onclick="return confirm('本当に削除しますか？')">削除</button>
+                        </form>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="pagination" th:if="${totalPages > 1}">
+            <span th:each="i : ${#numbers.sequence(0, totalPages-1)}">
+                <a th:href="@{/tasks(page=${i})}" 
+                   th:class="${i == currentPage} ? 'active' : ''"
+                   th:text="${i + 1}"></a>
+            </span>
+        </div>
+
+        <p>全 <span th:text="${total}"></span> 件中 <span th:text="${tasks.size()}"></span> 件を表示</p>
     </div>
 </body>
 </html>

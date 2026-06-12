@@ -1,4 +1,4 @@
-package sample.common.dao.entity;
+package com.example.todo.entity;
 
 public class User {
     private Integer id;

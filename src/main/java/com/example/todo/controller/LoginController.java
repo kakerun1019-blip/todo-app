@@ -1,12 +1,13 @@
-package sample.thymeleafweb;
+package com.example.todo.controller;
 
+import com.example.todo.entity.User;
+import com.example.todo.service.LoginService;
+import jakarta.servlet.http.HttpSession;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
-import jakarta.servlet.http.HttpSession;
-import sample.service.LoginService;
 
 @Controller
 public class LoginController {
@@ -23,24 +24,24 @@ public class LoginController {
     }
 
     @PostMapping("/login")
-    public String login(@RequestParam String username, 
-                       @RequestParam String password, 
-                       HttpSession session, Model model) {
-        
-        var user = loginService.login(username, password);
-        
+    public String login(@RequestParam String username,
+                        @RequestParam String password,
+                        HttpSession session, Model model) {
+
+        User user = loginService.login(username, password);
+
         if (user != null) {
             session.setAttribute("loginUser", user);
             return "redirect:/tasks";
         } else {
-            model.addAttribute("error", "ユーザー名またはパスワードが間違っています");
+            model.addAttribute("error", "ユーザー名またはパスワードが違います");
             return "task/login";
         }
     }
 
     @GetMapping("/logout")
     public String logout(HttpSession session) {
-        session.invalidate();
-        return "redirect:/";
+        session.invalidate();   
+        return "redirect:/login";
     }
 }

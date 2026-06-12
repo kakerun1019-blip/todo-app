@@ -1,10 +1,12 @@
-package sample.service;
+package com.example.todo.service;
 
+import com.example.todo.entity.User;
 import org.springframework.stereotype.Service;
-import sample.common.dao.entity.User;
+import org.springframework.transaction.annotation.Transactional;
 import sample.common.dao.mapper.LoginMapper;
 
 @Service
+@Transactional
 public class LoginService {
 
     private final LoginMapper loginMapper;
@@ -13,6 +15,7 @@ public class LoginService {
         this.loginMapper = loginMapper;
     }
 
+    @Transactional(readOnly = true)
     public User login(String username, String password) {
         User user = loginMapper.findByUsername(username);
         if (user != null && user.getPassword().equals(password)) {
@@ -21,9 +24,9 @@ public class LoginService {
         return null;
     }
 
+    @Transactional(readOnly = true)
     public boolean existsByUsername(String username) {
-        User user = loginMapper.findByUsername(username);
-        return user != null;
+        return loginMapper.findByUsername(username) != null;
     }
 
     public void register(String username, String password) {
